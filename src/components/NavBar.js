@@ -5,6 +5,7 @@ import assets from "../../public/assets/assets";
 import { Link } from "../i18n/navigation";
 import { useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
+import BtnHoverAnimation from "./BtnHoverAnimation";
 
 const NavBar = ({
   hoveredIndex,
@@ -31,7 +32,7 @@ const NavBar = ({
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
               onClick={() => setActiveIndex(index)}
-              className={`transition-opacity duration-300 cursor-pointer ${
+              className={`transition-opacity duration-300 cursor-pointer group ${
                 currentIndex !== null
                   ? currentIndex === index
                     ? "opacity-100"
@@ -39,7 +40,7 @@ const NavBar = ({
                   : "opacity-100"
               } `}
             >
-              {title}
+              <BtnHoverAnimation text={title} />
             </button>
           ))}
         </div>
@@ -47,16 +48,20 @@ const NavBar = ({
           <Link
             href={basePath || "/"}
             locale="ar"
-            className={`${locale === "ar" ? "opacity-100" : "opacity-50"}`}
+            className={`group hover:opacity-100 duration-200 transition-opacity ${
+              locale === "ar" ? "opacity-100" : "opacity-50"
+            }`}
           >
-            AR
+            <BtnHoverAnimation text={"AR"} />
           </Link>
           <Link
             href={basePath || "/"}
             locale="en"
-            className={`${locale === "en" ? "opacity-100" : "opacity-50"}`}
+            className={`group hover:opacity-100 duration-200 transition-opacity ${
+              locale === "en" ? "opacity-100" : "opacity-50"
+            }`}
           >
-            EN
+            <BtnHoverAnimation text={"EN"} />
           </Link>
         </div>
       </div>
