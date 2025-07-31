@@ -9,7 +9,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "ArchITechs - Tech Solutions",
   description:
-    "LogoJulio is a logo design challenge through July month to design a 20 Logo mark to hone your skills.",
+    "Founded in 2014 in Canada, archITechs delivers high-impact IT services and SaaS solutions. We specialize in custom applications, automation, and government/enterprise technologies.",
 
   // openGraph: {
   //   url: "https://www.logojulio.com",
