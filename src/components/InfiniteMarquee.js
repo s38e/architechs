@@ -116,7 +116,7 @@ const InfiniteMarquee = ({ partners }) => {
   return (
     <div
       ref={containerRef}
-      className="w-full h-24 overflow-hidden relative select-none touch-none marquee cursor-grab py-4 rounded-4xl bg-[#3F96CC]/20 border border-[#00496e]/40"
+      className="w-full h-18 3xl:h-24 overflow-hidden relative select-none touch-none marquee cursor-grab py-4 rounded-3xl 3xl:rounded-4xl bg-[#3F96CC]/20 border border-[#00496e]/40"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -138,7 +138,7 @@ const InfiniteMarquee = ({ partners }) => {
               alt="Partner Logo"
               width={1000}
               height={1000}
-              className="w-16 h-16 object-cover pointer-events-none"
+              className="w-10 h-10 3xl:w-16 3xl:h-16 object-cover pointer-events-none"
             />
           </div>
         ))}
