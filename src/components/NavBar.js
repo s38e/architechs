@@ -22,10 +22,14 @@ const NavBar = ({
   const currentIndex = hoveredIndex !== null ? hoveredIndex : activeIndex;
 
   return (
-    <nav className="w-full py-6 relative z-50">
+    <nav className="w-full py-6 relative z-50 px-4 sm:px-8">
       <div className="max-w-[2000px] mx-auto flex items-center justify-between">
-        <Image src={assets.Logo} alt="Logo" className="h-12 w-auto" />
-        <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center gap-4">
+        <Image
+          src={assets.Logo}
+          alt="Logo"
+          className="h-8 sm:h-10 md:h-12 w-auto"
+        />
+        <div className="absolute left-1/2 -translate-x-1/2 hidden 910:flex items-center justify-center gap-4">
           {titles.map((title, index) => (
             <button
               key={index}
@@ -48,7 +52,7 @@ const NavBar = ({
           <Link
             href={basePath || "/"}
             locale="ar"
-            className={`group hover:opacity-100 duration-200 transition-opacity ${
+            className={`group hover:opacity-100 duration-200 transition-opacity sm:text-base text-sm ${
               locale === "ar" ? "opacity-100" : "opacity-50"
             }`}
           >
@@ -57,7 +61,7 @@ const NavBar = ({
           <Link
             href={basePath || "/"}
             locale="en"
-            className={`group hover:opacity-100 duration-200 transition-opacity ${
+            className={`group hover:opacity-100 duration-200 transition-opacity sm:text-base text-sm ${
               locale === "en" ? "opacity-100" : "opacity-50"
             }`}
           >

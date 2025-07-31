@@ -13,9 +13,6 @@
   src: url("/fonts/HandelGothic-D-Bold.otf");
 }
 
-/*  */
-@import "tailwindcss";
-
 @font-face {
   font-family: "Poppins";
   src: url("/fonts/Poppins-Black.ttf");
@@ -136,10 +133,15 @@
 
 @theme inline {
   --color-background: var(--background);
+
   --font-Poppins: "Poppins", sans-serif;
   --font-HandelGothicTL: "HandelGothic-TL", sans-serif;
   --font-HandelGothicDLight: "HandelGothic-D-Light", sans-serif;
   --font-HandelGothicDBold: "HandelGothic-D-Bold", sans-serif;
+
+  --breakpoint-3xl: 1800px;
+  --breakpoint-910: 910px;
+  --breakpoint-xxs: 415px;
 }
 
 body {
