@@ -3,7 +3,7 @@ import Image from "next/image";
 import React from "react";
 import assets from "../../public/assets/assets";
 import { Link } from "../i18n/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import BtnHoverAnimation from "./BtnHoverAnimation";
 
@@ -13,12 +13,18 @@ const NavBar = ({
   activeIndex,
   setActiveIndex,
 }) => {
+  const t = useTranslations("NavBar");
   const locale = useLocale();
   const pathname = usePathname();
 
   const basePath = pathname.replace(/^\/(ar|en)/, "");
 
-  const titles = ["About Us", "Services", "Portfolio", "Contact"];
+  const titles = [
+    t("aboutBtn"),
+    t("servicesBtn"),
+    t("portfolioBtn"),
+    t("contactBtn"),
+  ];
   const currentIndex = hoveredIndex !== null ? hoveredIndex : activeIndex;
 
   return (
@@ -56,7 +62,7 @@ const NavBar = ({
               locale === "ar" ? "opacity-100" : "opacity-50"
             }`}
           >
-            <BtnHoverAnimation text={"AR"} />
+            <BtnHoverAnimation text={t("arBtn")} />
           </Link>
           <Link
             href={basePath || "/"}
@@ -65,7 +71,7 @@ const NavBar = ({
               locale === "en" ? "opacity-100" : "opacity-50"
             }`}
           >
-            <BtnHoverAnimation text={"EN"} />
+            <BtnHoverAnimation text={t("enBtn")} />
           </Link>
         </div>
       </div>

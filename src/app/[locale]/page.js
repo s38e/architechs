@@ -7,8 +7,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import InfiniteMarquee from "../../components/InfiniteMarquee";
 import { Link } from "../../i18n/navigation";
 import BtnHoverAnimation from "../../components/BtnHoverAnimation";
+import { useTranslations } from "next-intl";
 
 export default function Home() {
+  const t = useTranslations("HomePage");
+
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [activeIndex, setActiveIndex] = useState(null);
   const [isLargeScreen, setIsLargeScreen] = useState(false);
@@ -71,13 +74,14 @@ export default function Home() {
             <div className="flex flex-col items-center xl:items-start justify-center gap-8 sm:gap-15 3xl:gap-20 w-full">
               <div className="flex flex-col items-center xl:items-start justify-center gap-4">
                 <h1 className="text-2xl xxs:text-3xl sm:text-4xl md:text-5xl 2xl:text-6xl 3xl:text-7xl font-HandelGothicDBold text-[#4D504E] text-center xl:text-start leading-none">
-                  From Vision to
-                  <br /> Scalable{" "}
-                  <span className="text-[#4A9DD6] italic">Tech Solutions</span>
+                  {t("titlePart1")}
+                  <br /> {t("titlePart2")}{" "}
+                  <span className="text-[#4A9DD6] italic">
+                    {t("titlePart3")}
+                  </span>
                 </h1>
                 <p className="text-xs text-center sm:text-start sm:text-sm 2xl:text-base font-light font-Poppins opacity-80 leading-none">
-                  We deliver smart solutions that support your business growth
-                  with stability and professionalism.
+                  {t("desc")}
                 </p>
               </div>
 

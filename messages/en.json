@@ -1,6 +1,23 @@
 {
+  "NavBar": {
+    "aboutBtn": "About Us",
+    "servicesBtn": "Services",
+    "portfolioBtn": "Portfolio",
+    "contactBtn": "Contact",
+    "arBtn": "AR",
+    "enBtn": "EN"
+  },
   "HomePage": {
-    "title": "Hello world!",
-    "about": "Go to the about page"
+    "titlePart1": "From Vision to",
+    "titlePart2": "Scalable",
+    "titlePart3": "Tech Solutions",
+    "desc": "We deliver smart solutions that support your business growth with stability and professionalism.",
+    "Btns": {
+      "aboutBtn": "About Us",
+      "servicesBtn": "Services",
+      "portfolioBtn": "Portfolio",
+      "contactBtn": "Contact"
+    },
+    "subTitle": "Helping you is our favorite part of loving tech."
   }
 }
