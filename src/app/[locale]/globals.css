@@ -122,10 +122,122 @@
   font-style: italic;
 }
 
+/* ------------------------- LamaSans Fonts ------------------------- */
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-Black.ttf");
+  font-weight: 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-BlackItalic.ttf");
+  font-weight: 900;
+  font-style: italic;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-Bold.ttf");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-BoldItalic.ttf");
+  font-weight: 700;
+  font-style: italic;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-ExtraBold.ttf");
+  font-weight: 800;
+  font-style: normal;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-ExtraBoldItalic.ttf");
+  font-weight: 800;
+  font-style: italic;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-ExtraLight.ttf");
+  font-weight: 200;
+  font-style: normal;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-ExtraLightItalic.ttf");
+  font-weight: 200;
+  font-style: italic;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-Light.ttf");
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-LightItalic.ttf");
+  font-weight: 300;
+  font-style: italic;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-Medium.ttf");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-MediumItalic.ttf");
+  font-weight: 500;
+  font-style: italic;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-Regular.ttf");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-RegularItalic.ttf");
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-SemiBold.ttf");
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-SemiBoldItalic.ttf");
+  font-weight: 600;
+  font-style: italic;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-Thin.ttf");
+  font-weight: 100;
+  font-style: normal;
+}
+@font-face {
+  font-family: "LamaSans";
+  src: url("/fonts/lama/ArbFONTS-LamaSans-ThinItalic.ttf");
+  font-weight: 100;
+  font-style: italic;
+}
+
 :root {
   --background: #e6f9ff;
   --font-HandelGothicTL: "HandelGothic-TL", sans-serif;
   /* --font-sans: "HandelGothic-TL", sans-serif; */
+
+  --font-LamaSans: "LamaSans", sans-serif;
   --font-Poppins: "Poppins", sans-serif;
   --font-HandelGothicTL: "HandelGothic-TL", sans-serif;
   --font-sans: "Poppins", sans-serif;
@@ -138,6 +250,8 @@
   --font-HandelGothicTL: "HandelGothic-TL", sans-serif;
   --font-HandelGothicDLight: "HandelGothic-D-Light", sans-serif;
   --font-HandelGothicDBold: "HandelGothic-D-Bold", sans-serif;
+
+  --font-LamaSans: "LamaSans", sans-serif;
 
   --breakpoint-3xl: 1800px;
   --breakpoint-910: 910px;

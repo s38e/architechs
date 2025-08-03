@@ -7,20 +7,21 @@ import { motion, AnimatePresence } from "framer-motion";
 import InfiniteMarquee from "../../components/InfiniteMarquee";
 import { Link } from "../../i18n/navigation";
 import BtnHoverAnimation from "../../components/BtnHoverAnimation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function Home() {
   const t = useTranslations("HomePage");
+  const locale = useLocale();
 
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [activeIndex, setActiveIndex] = useState(null);
   const [isLargeScreen, setIsLargeScreen] = useState(false);
 
   const sections = [
-    { title: "About Us", icon: assets.AboutIcon },
-    { title: "Services", icon: assets.ServicesIcon },
-    { title: "Portfolio", icon: assets.PortfolioIcon },
-    { title: "Contact", icon: assets.ContactIcon },
+    { title: t("Btns.aboutBtn"), icon: assets.AboutIcon },
+    { title: t("Btns.servicesBtn"), icon: assets.ServicesIcon },
+    { title: t("Btns.portfolioBtn"), icon: assets.PortfolioIcon },
+    { title: t("Btns.contactBtn"), icon: assets.ContactIcon },
   ];
 
   const partners = [
@@ -46,7 +47,7 @@ export default function Home() {
     const handleResize = () => {
       setIsLargeScreen(window.innerWidth >= 1280);
     };
-    handleResize(); // initial check
+    handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
@@ -54,8 +55,6 @@ export default function Home() {
   const getCurrentIndex = () => {
     return hoveredIndex !== null ? hoveredIndex : activeIndex;
   };
-
-  const currentIndex = hoveredIndex !== null ? hoveredIndex : activeIndex;
 
   return (
     <>
@@ -73,14 +72,30 @@ export default function Home() {
             <span />
             <div className="flex flex-col items-center xl:items-start justify-center gap-8 sm:gap-15 3xl:gap-20 w-full">
               <div className="flex flex-col items-center xl:items-start justify-center gap-4">
-                <h1 className="text-2xl xxs:text-3xl sm:text-4xl md:text-5xl 2xl:text-6xl 3xl:text-7xl font-HandelGothicDBold text-[#4D504E] text-center xl:text-start leading-none">
+                <h1
+                  className={`text-2xl xxs:text-3xl sm:text-4xl md:text-5xl 2xl:text-6xl 3xl:text-7xl text-[#4D504E] text-center xl:text-start  ${
+                    locale === "ar"
+                      ? "font-LamaSans font-extrabold leading-[1.2] "
+                      : "leading-none font-HandelGothicDBold"
+                  }`}
+                >
                   {t("titlePart1")}
                   <br /> {t("titlePart2")}{" "}
-                  <span className="text-[#4A9DD6] italic">
+                  <span
+                    className={`text-[#4A9DD6] italic ${
+                      locale === "ar" ? "not-italic" : ""
+                    }`}
+                  >
                     {t("titlePart3")}
                   </span>
                 </h1>
-                <p className="text-xs text-center sm:text-start sm:text-sm 2xl:text-base font-light font-Poppins opacity-80 leading-none">
+                <p
+                  className={`text-xs text-center sm:text-start sm:text-sm 2xl:text-base   opacity-80 leading-none ${
+                    locale === "ar"
+                      ? "font-LamaSans font-normal"
+                      : "font-light font-Poppins"
+                  }`}
+                >
                   {t("desc")}
                 </p>
               </div>
@@ -119,7 +134,11 @@ export default function Home() {
                         width={500}
                         height={500}
                       />
-                      <p className="text-xs sm:text-sm pointer-events-none">
+                      <p
+                        className={`text-xs sm:text-sm pointer-events-none ${
+                          locale === "ar" ? "font-LamaSans" : ""
+                        }`}
+                      >
                         {section.title}
                       </p>
                     </button>
@@ -130,7 +149,7 @@ export default function Home() {
             </div>
 
             <p className="text-xs md:text-sm font-light font-Poppins opacity-80">
-              Helping you is our favorite part of loving tech.
+              {t("subTitle")}
             </p>
           </div>
 
@@ -171,8 +190,14 @@ export default function Home() {
                     className="w-full hidden xl:flex items-start justify-center flex-col bg-white/10 border border-[#bed6e1]/40 rounded-[3.5rem]"
                   >
                     <div className="flex items-center justify-between w-full border-b border-[#bed6e1]/40 p-8">
-                      <h2 className="text-4xl 3xl:text-5xl font-HandelGothicDBold text-[#00496e] leading-none">
-                        About Us
+                      <h2
+                        className={`text-4xl 3xl:text-5xl  text-[#00496e] leading-none ${
+                          locale === "ar"
+                            ? "font-LamaSans font-bold"
+                            : "font-HandelGothicDBold"
+                        }`}
+                      >
+                        {t("aboutSection.title")}
                       </h2>
                       <button
                         className="flex items-center justify-center w-10 h-10 border border-[#00496e] rounded-full cursor-pointer"
@@ -190,70 +215,111 @@ export default function Home() {
 
                     <div className="space-y-6 text-[#4D504E] text-lg font-Poppins p-8">
                       <div className="flex flex-col items-start gap-3">
-                        <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6]">
-                          Architecting Digital Intelligence Since 2014
+                        <h3
+                          className={`font-bold  text-[#4A9DD6]  ${
+                            locale === "ar"
+                              ? "font-LamaSans"
+                              : "font-HandelGothicTL"
+                          }`}
+                        >
+                          {t("aboutSection.header")}
                         </h3>
-                        <p className="leading-[1.1] text-sm">
-                          Founded in 2014 in Canada, archITechs delivers
-                          high-impact IT services and SaaS solutions. We
-                          specialize in custom applications, automation, and
-                          government/enterprise technologies.
+                        <p
+                          className={`leading-[1.1] text-sm  ${
+                            locale === "ar" ? "font-LamaSans" : ""
+                          }`}
+                        >
+                          {t("aboutSection.descPart1")}
                           <br />
                           <br />
-                          Headquarters in Canada, Branch in Egypt; our footprint
-                          spans Canada, Egypt, Lebanon, Iraq, KSA, Bangladesh,
-                          and more.
+                          {t("aboutSection.descPart2")}
                         </p>
                       </div>
 
                       <div className="flex flex-col items-start gap-4 w-full">
                         <div className="flex flex-col items-start gap-4 rounded-3xl w-full flex-1 text-[#4D504E]">
-                          <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6]">
-                            Our Vision:
+                          <h3
+                            className={`font-bold  text-[#4A9DD6]  ${
+                              locale === "ar"
+                                ? "font-LamaSans"
+                                : "font-HandelGothicTL"
+                            }`}
+                          >
+                            {t("aboutSection.ourVision")}
                           </h3>
-                          <p className="leading-[1.1] text-sm">
-                            To architect intelligent solutions that simplify the
-                            complex. We envision a future where technology
-                            seamlessly integrates into every aspect of business,
-                            fostering efficiency, creativity, and sustainable
-                            growth.
+                          <p
+                            className={`leading-[1.1] text-sm  ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("aboutSection.dsecOurVision")}
                           </p>
                         </div>
 
                         <div className="flex flex-col items-start gap-4 rounded-3xl w-full flex-1 text-[#4D504E]">
-                          <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6]">
-                            Our Mission:
+                          <h3
+                            className={`font-bold  text-[#4A9DD6]  ${
+                              locale === "ar"
+                                ? "font-LamaSans"
+                                : "font-HandelGothicTL"
+                            }`}
+                          >
+                            {" "}
+                            {t("aboutSection.ourMission")}
                           </h3>
-                          <p className="leading-[1.1] text-sm">
-                            Deliver high-impact digital tools through
-                            innovation, trust, and global agility.
+                          <p
+                            className={`leading-[1.1] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {" "}
+                            {t("aboutSection.descOurMission")}
                           </p>
                         </div>
                         <div className="flex flex-col items-start gap-4 rounded-3xl w-full">
-                          <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6]">
-                            Our Promise:
+                          <h3
+                            className={`font-bold  text-[#4A9DD6]  ${
+                              locale === "ar"
+                                ? "font-LamaSans"
+                                : "font-HandelGothicTL"
+                            }`}
+                          >
+                            {" "}
+                            {t("aboutSection.ourPromise")}
                           </h3>
-                          <ul className="list-disc ml-6 space-y-2 leading-[1.1] text-sm">
+                          <ul
+                            className={`list-disc ml-6 space-y-2 leading-[1.1] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
                             <li>
-                              <strong> Innovating -</strong> Continuously
-                              exploring and adopting the latest technologies to
-                              provide forward-thinking solutions.
+                              <strong>
+                                {" "}
+                                {t("aboutSection.desc1Part1OurPromise")}
+                              </strong>{" "}
+                              {t("aboutSection.desc1Part2OurPromise")}
                             </li>
                             <li>
-                              <strong> Empowering -</strong> Equipping
-                              businesses with the tools and knowledge they need
-                              to thrive in the digital age.
+                              <strong>
+                                {" "}
+                                {t("aboutSection.desc2Part1OurPromise")}
+                              </strong>{" "}
+                              Equipping
+                              {t("aboutSection.desc2Part2OurPromise")}
                             </li>
                             <li>
-                              <strong> Delivering Excellence -</strong>{" "}
-                              Upholding the highest standards of quality,
-                              professionalism, and client satisfaction in every
-                              project.
+                              <strong>
+                                {" "}
+                                {t("aboutSection.desc3Part1OurPromise")}
+                              </strong>{" "}
+                              {t("aboutSection.desc3Part2OurPromise")}
                             </li>
                             <li>
-                              <strong> Building Partnerships -</strong>{" "}
-                              Cultivating strong, collaborative relationships
-                              based on mutual respect and shared goals.
+                              <strong>
+                                {" "}
+                                {t("aboutSection.desc4Part1OurPromise")}
+                              </strong>{" "}
+                              {t("aboutSection.desc4Part2OurPromise")}
                             </li>
                           </ul>
                         </div>
@@ -275,8 +341,14 @@ export default function Home() {
                     className="w-full hidden xl:flex items-start justify-center flex-col bg-white/10 border border-[#bed6e1]/40 rounded-[3.5rem]"
                   >
                     <div className="flex items-center justify-between w-full border-b border-[#bed6e1]/40 p-8">
-                      <h2 className="text-4xl 3xl:text-5xl font-HandelGothicDBold text-[#00496e] leading-none">
-                        Our Services
+                      <h2
+                        className={`text-4xl 3xl:text-5xl  text-[#00496e] leading-none ${
+                          locale === "ar"
+                            ? "font-LamaSans font-bold"
+                            : "font-HandelGothicDBold"
+                        }`}
+                      >
+                        {t("servicesSection.title")}
                       </h2>
                       <button
                         className="flex items-center justify-center w-10 h-10 border border-[#00496e] rounded-full cursor-pointer"
@@ -293,93 +365,192 @@ export default function Home() {
                     </div>
                     <div className="p-8 grid grid-cols-2 w-full gap-4">
                       <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl">
-                        <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6] leading-none text-lg">
-                          Web Development
+                        <h3
+                          className={`font-bold text-[#4A9DD6] leading-none text-lg ${
+                            locale === "ar"
+                              ? "font-LamaSans"
+                              : "font-HandelGothicTL"
+                          }`}
+                        >
+                          {t("servicesSection.service1.title")}
                         </h3>
                         <div className="flex flex-col gap-2 items-start">
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Custom Website Design & Development
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service1.desc1")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - E-commerce Solutions
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service1.desc2")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - CMS Development (WordPress, Joomla, etc.)
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service1.desc3")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Website Maintenance & Support
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service1.desc4")}
                           </p>
                         </div>
                       </div>
                       <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl">
-                        <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6] leading-none text-lg">
-                          IT Consulting & Business Solutions
+                        <h3
+                          className={`font-bold text-[#4A9DD6] leading-none text-lg ${
+                            locale === "ar"
+                              ? "font-LamaSans"
+                              : "font-HandelGothicTL"
+                          }`}
+                        >
+                          {t("servicesSection.service2.title")}
                         </h3>
                         <div className="flex flex-col gap-2 items-start">
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - IT Strategy & Digital Transformation Consulting
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service2.desc1")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Business Process Automation
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service2.desc2")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Data Analytics & Business Intelligence
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service2.desc3")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - IT Project Management
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service2.desc4")}
                           </p>
                         </div>
                       </div>
                       <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl">
-                        <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6] leading-none text-lg">
-                          Mobile App Development
+                        <h3
+                          className={`font-bold text-[#4A9DD6] leading-none text-lg ${
+                            locale === "ar"
+                              ? "font-LamaSans"
+                              : "font-HandelGothicTL"
+                          }`}
+                        >
+                          {t("servicesSection.service3.title")}
                         </h3>
                         <div className="flex flex-col gap-2 items-start">
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Native iOS & Android Apps
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service3.desc1")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Cross-platform Apps
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service3.desc2")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Progressive Web Apps (PWA)
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service3.desc3")}
                           </p>
                         </div>
                       </div>
                       <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl">
-                        <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6] leading-none text-lg">
-                          Custom Tools & Software Development
+                        <h3
+                          className={`font-bold text-[#4A9DD6] leading-none text-lg ${
+                            locale === "ar"
+                              ? "font-LamaSans"
+                              : "font-HandelGothicTL"
+                          }`}
+                        >
+                          {t("servicesSection.service4.title")}
                         </h3>
                         <div className="flex flex-col gap-2 items-start">
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Custom API Development
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service4.desc1")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Workflow Automation Tools
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service4.desc2")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Productivity & Collaboration Platforms
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service4.desc3")}
                           </p>
                         </div>
                       </div>
                       <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl col-span-2">
-                        <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6] leading-none text-lg">
-                          Cloud Solutions
+                        <h3
+                          className={`font-bold text-[#4A9DD6] leading-none text-lg ${
+                            locale === "ar"
+                              ? "font-LamaSans"
+                              : "font-HandelGothicTL"
+                          }`}
+                        >
+                          {t("servicesSection.service5.title")}
                         </h3>
                         <div className="flex flex-col gap-2 items-start">
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Cloud Infrastructure Setup (AWS, Azure, Google
-                            Cloud)
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service5.desc1")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - SaaS Application Development
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("servicesSection.service5.desc2")}
                           </p>
                         </div>
                       </div>
 
                       <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl col-span-2">
-                        <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6] leading-none text-lg">
-                          Enterprise / Government Digital Services
+                        <h3
+                          className={`font-bold text-[#4A9DD6] leading-none text-lg ${
+                            locale === "ar"
+                              ? "font-LamaSans"
+                              : "font-HandelGothicTL"
+                          }`}
+                        >
+                          {t("servicesSection.service6.title")}
                         </h3>
                       </div>
                     </div>
@@ -399,8 +570,14 @@ export default function Home() {
                     className="w-full hidden xl:flex items-start justify-center flex-col bg-white/10 border border-[#bed6e1]/40 rounded-[3.5rem]"
                   >
                     <div className="flex items-center justify-between w-full border-b border-[#bed6e1]/40 p-8">
-                      <h2 className="text-4xl 3xl:text-5xl font-HandelGothicDBold text-[#00496e] leading-none">
-                        Our Portfolio
+                      <h2
+                        className={`text-4xl 3xl:text-5xl  text-[#00496e] leading-none ${
+                          locale === "ar"
+                            ? "font-LamaSans font-bold"
+                            : "font-HandelGothicDBold"
+                        }`}
+                      >
+                        {t("portfolioSection.title")}
                       </h2>
                       <button
                         className="flex items-center justify-center w-10 h-10 border border-[#00496e] rounded-full cursor-pointer"
@@ -417,75 +594,147 @@ export default function Home() {
                     </div>
                     <div className="w-full flex flex-col items-start gap-4 p-8">
                       <div className="bg-white/50 w-full p-4 rounded-3xl flex flex-col items-start gap-4">
-                        <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6] leading-none text-lg">
-                          Flagship Projects
+                        <h3
+                          className={`font-bold text-[#4A9DD6] leading-none text-lg ${
+                            locale === "ar"
+                              ? "font-LamaSans"
+                              : "font-HandelGothicTL"
+                          }`}
+                        >
+                          {t("portfolioSection.section1.title")}
                         </h3>
                         <div className="flex flex-col gap-2 items-start">
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - SOBEYS Unified Communication Hosted Services
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section1.desc1")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - TELUS Data Center LAN Consolidation
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section1.desc2")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - TELUS Data Center Decommissioning
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section1.desc3")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Government of Alberta Unified Communications
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section1.desc4")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Private Banks to IRAQ Central Central Bank
-                            Interconnectivity
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section1.desc5")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Data Center Relocation / Finning Canada
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section1.desc6")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - TRUMP Tower Unified Collaboration Design &
-                            Implementation
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section1.desc7")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - TELUS Data Center Security Consolidation
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section1.desc8")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Voice/Data Network Refresh / Fraser Institute
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section1.desc9")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Jeddah International Airport Data Centers
-                            Expansion (from 6 to 30 Million passengers)
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section1.desc10")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Ministry of Finance Lebanon Data Center Resiliency
-                            and Disaster Recovery
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section1.desc11")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Ministry of Finance Lebanon E-Payment System
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section1.desc12")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Jeddah KAP Sea-Port IT and business automation
-                            establishment (20 Million containers capacity)
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section1.desc13")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Ministry Of Finance Bangladesh 10 Year
-                            Digitalization Roadmap
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section1.desc14")}
                           </p>
-                          {/* <p className="leading-none text-[#4D504E] text-sm"></p> */}
                         </div>
                       </div>
                       <div className="bg-white/50 w-full p-4 rounded-3xl flex flex-col items-start gap-4">
-                        <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6] leading-none text-lg">
-                          SaaS Products
+                        <h3
+                          className={`font-bold text-[#4A9DD6] leading-none text-lg ${
+                            locale === "ar"
+                              ? "font-LamaSans"
+                              : "font-HandelGothicTL"
+                          }`}
+                        >
+                          {t("portfolioSection.section2.title")}
                         </h3>
                         <div className="flex flex-col gap-2 items-start">
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - RegVolt: Compliance and Regulation Monitoring
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section2.desc1")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Aqar360: All-in-one Real Estate Marketplace
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section2.desc2")}
                           </p>
-                          <p className="leading-none text-[#4D504E] text-sm">
-                            - Intelagent (In progress): Real Estate CRM for
-                            Investment Agencies
+                          <p
+                            className={`leading-none text-[#4D504E] text-sm ${
+                              locale === "ar" ? "font-LamaSans" : ""
+                            }`}
+                          >
+                            {t("portfolioSection.section2.desc3")}
                           </p>
                         </div>
                       </div>
@@ -506,8 +755,14 @@ export default function Home() {
                     className="w-full hidden xl:flex items-start justify-center flex-col bg-white/10 border border-[#bed6e1]/40 rounded-[3.5rem]"
                   >
                     <div className="flex items-center justify-between w-full border-b border-[#bed6e1]/40 p-8">
-                      <h2 className="text-4xl 3xl:text-5xl font-HandelGothicDBold text-[#00496e] leading-none">
-                        Contact Us
+                      <h2
+                        className={`text-4xl 3xl:text-5xl  text-[#00496e] leading-none ${
+                          locale === "ar"
+                            ? "font-LamaSans font-bold"
+                            : "font-HandelGothicDBold"
+                        }`}
+                      >
+                        {t("contactSection.title")}
                       </h2>
                       <button
                         className="flex items-center justify-center w-10 h-10 border border-[#00496e] rounded-full cursor-pointer"
@@ -525,21 +780,27 @@ export default function Home() {
 
                     <div className="flex flex-col items-start justify-center gap-8 text-[#4D504E] w-full">
                       <div className="flex flex-col gap-2 p-8 border-b border-[#bed6e1]/40 w-full">
-                        <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6] leading-none text-lg">
-                          Let&apos;s make something great together.
+                        <h3
+                          className={`font-bold text-[#4A9DD6] leading-none text-lg ${
+                            locale === "ar"
+                              ? "font-LamaSans"
+                              : "font-HandelGothicTL"
+                          }`}
+                        >
+                          {t("contactSection.desc")}
                         </h3>
                         <div className="flex items-center justify-between w-full">
                           <Link
                             href="mailto:info@architechs.ca"
                             className="leading-none text-[#4D504E]"
                           >
-                            info@architechs.ca
+                            {t("contactSection.mail")}
                           </Link>
                           <Link
                             href="mailto:info@architechs.ca"
                             className="border border-[#4A9DD6] px-6 py-2 text-[#4A9DD6] font-bold rounded-full group"
                           >
-                            <BtnHoverAnimation text={"Let's Talk"} />
+                            <BtnHoverAnimation text={t("contactSection.btn")} />
                           </Link>
                         </div>
                       </div>
@@ -547,7 +808,7 @@ export default function Home() {
                         <div className="flex gap-4 w-full ">
                           <div className="flex flex-col gap-4 w-full flex-1">
                             <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6] leading-none">
-                              Canada Office:
+                              {t("contactSection.canadaOffice")}
                             </h3>
                             <Link
                               href="https://maps.app.goo.gl/uHpbJhdmmWbGvzUbA"
@@ -555,14 +816,14 @@ export default function Home() {
                             >
                               <Image
                                 src={assets.MapCanada}
-                                alt="Egypt Office Map"
+                                alt="Canada Office Map"
                                 className="h-full w-full object-cover"
                               />
                             </Link>
                           </div>
                           <div className="flex flex-col gap-4 w-full flex-1">
                             <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6] leading-none">
-                              Egypt Office:
+                              {t("contactSection.egyptOffice")}
                             </h3>
                             <Link
                               href="https://maps.app.goo.gl/8PPdH3wMHA8fbsjq7"
@@ -577,11 +838,11 @@ export default function Home() {
                           </div>
                           <div className="flex flex-col gap-4 w-full flex-1">
                             <h3 className="font-bold font-HandelGothicTL text-[#4A9DD6] leading-none">
-                              UAE Office:
+                              {t("contactSection.uaeOffice")}
                             </h3>
                             <div className="h-80 rounded-3xl overflow-hidden flex items-center justify-center relative">
                               <div className="absolute top-0 left-0 w-full h-full z-10 bg-white/20 backdrop-blur-xs flex items-center justify-center">
-                                <p>COMING SOON</p>
+                                <p>{t("contactSection.comingSoon")}</p>
                               </div>
 
                               <Image

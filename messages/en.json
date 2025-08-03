@@ -18,6 +18,96 @@
       "portfolioBtn": "Portfolio",
       "contactBtn": "Contact"
     },
-    "subTitle": "Helping you is our favorite part of loving tech."
+    "subTitle": "Helping you is our favorite part of loving tech.",
+    "aboutSection": {
+      "title": "About Us",
+      "header": "Architecting Digital Intelligence Since 2014",
+      "descPart1": "Founded in 2014 in Canada, archITechs delivers high-impact IT services and SaaS solutions. We specialize in custom applications, automation, and government/enterprise technologies.",
+      "descPart2": "Headquarters in Canada, Branch in Egypt; our footprint spans Canada, Egypt, Lebanon, Iraq, KSA, Bangladesh, and more.",
+      "ourVision": "Our Vision:",
+      "dsecOurVision": "To architect intelligent solutions that simplify the complex. We envision a future where technology seamlessly integrates into every aspect of business, fostering efficiency, creativity, and sustainable growth.",
+      "ourMission": "Our Mission:",
+      "descOurMission": "Deliver high-impact digital tools through innovation, trust, and global agility.",
+      "ourPromise": "Our Promise:",
+      "desc1Part1OurPromise": "Innovating - ",
+      "desc1Part2OurPromise": "Continuously exploring and adopting the latest technologies to provide forward-thinking solutions.",
+      "desc2Part1OurPromise": "Empowering - ",
+      "desc2Part2OurPromise": "Equipping businesses with the tools and knowledge they need to thrive in the digital age.",
+      "desc3Part1OurPromise": "Delivering Excellence - ",
+      "desc3Part2OurPromise": "Upholding the highest standards of quality, professionalism, and client satisfaction in every project.",
+      "desc4Part1OurPromise": "Building Partnerships - ",
+      "desc4Part2OurPromise": "Cultivating strong, collaborative relationships based on mutual respect and shared goals."
+    },
+    "servicesSection": {
+      "title": "Our Services",
+      "service1": {
+        "title": "Web Development",
+        "desc1": "- Custom Website Design & Development",
+        "desc2": "- E-commerce Solutions",
+        "desc3": "- CMS Development (WordPress, Joomla, etc.)",
+        "desc4": "- Website Maintenance & Support"
+      },
+      "service2": {
+        "title": "IT Consulting & Business Solutions",
+        "desc1": "- IT Strategy & Digital Transformation Consulting",
+        "desc2": "- Business Process Automation",
+        "desc3": "- Data Analytics & Business Intelligence",
+        "desc4": "- IT Project Management"
+      },
+      "service3": {
+        "title": "Mobile App Development",
+        "desc1": "- Native iOS & Android Apps",
+        "desc2": "- Cross-platform Apps",
+        "desc3": "- Progressive Web Apps (PWA)"
+      },
+      "service4": {
+        "title": "Custom Tools & Software Development",
+        "desc1": "- Custom API Development",
+        "desc2": "- Workflow Automation Tools",
+        "desc3": "- Productivity & Collaboration Platforms"
+      },
+      "service5": {
+        "title": "Cloud Solutions",
+        "desc1": "- Cloud Infrastructure Setup (AWS, Azure, Google Cloud)",
+        "desc2": "- SaaS Application Development"
+      },
+      "service6": { "title": "Enterprise / Government Digital Services" }
+    },
+    "portfolioSection": {
+      "title": "Our Portfolio",
+      "section1": {
+        "title": "Flagship Projects",
+        "desc1": "- SOBEYS Unified Communication Hosted Services",
+        "desc2": "- TELUS Data Center LAN Consolidation",
+        "desc3": "- TELUS Data Center Decommissioning",
+        "desc4": "- Government of Alberta Unified Communications",
+        "desc5": "- Private Banks to IRAQ Central Central Bank Interconnectivity",
+        "desc6": "- Data Center Relocation / Finning Canada",
+        "desc7": "- TRUMP Tower Unified Collaboration Design & Implementation",
+        "desc8": "- TELUS Data Center Security Consolidation",
+        "desc9": "- Voice/Data Network Refresh / Fraser Institute",
+        "desc10": "- Jeddah International Airport Data Centers Expansion (from 6 to 30 Million passengers)",
+        "desc11": "- Ministry of Finance Lebanon Data Center Resiliency and Disaster Recovery",
+        "desc12": "- Ministry of Finance Lebanon E-Payment System",
+        "desc13": "- Jeddah KAP Sea-Port IT and business automation establishment (20 Million containers capacity)",
+        "desc14": "- Ministry Of Finance Bangladesh 10 Year Digitalization Roadmap"
+      },
+      "section2": {
+        "title": "SaaS Product",
+        "desc1": "- RegVolt: Compliance and Regulation Monitoring",
+        "desc2": "- Aqar360: All-in-one Real Estate Marketplace",
+        "desc3": "- Intelagent (In progress): Real Estate CRM for Investment Agencies"
+      }
+    },
+    "contactSection": {
+      "title": "Contact Us",
+      "desc": "Let's make something great together.",
+      "mail": "info@architechs.ca",
+      "btn": "Let's Talk",
+      "canadaOffice": "Canada Office:",
+      "egyptOffice": "Egypt Office:",
+      "uaeOffice": "UAE Office:",
+      "comingSoon": "COMING SOON"
+    }
   }
 }
