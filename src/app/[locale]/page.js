@@ -66,9 +66,9 @@ export default function Home() {
           setActiveIndex={setActiveIndex}
         />
 
-        <div className="max-w-[2000px] w-full mx-auto h-full grid grid-cols-1 xl:grid-cols-2 px-4 sm:px-8 gap-10 3xl:gap-20">
+        <div className="max-w-[2000px] w-full mx-auto h-full grid grid-cols-1 xl:grid-cols-2 px-4 sm:px-8 gap-10 3xl:gap-20 py-20 overflow-y-auto">
           {/* -------- Left side -------- */}
-          <div className="flex items-center xl:items-start flex-col justify-between h-full relative w-full flex-1">
+          <div className="flex items-center xl:items-start flex-col justify-between h-full relative w-full flex-1 gap-20">
             <span />
             <div className="flex flex-col items-center xl:items-start justify-center gap-8 sm:gap-15 3xl:gap-20 w-full">
               <div className="flex flex-col items-center xl:items-start justify-center gap-4">
