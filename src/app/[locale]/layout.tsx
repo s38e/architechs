@@ -13,25 +13,24 @@ export const metadata: Metadata = {
 
   // openGraph: {
   //   url: "https://www.logojulio.com",
-  //   siteName: "LogoJulio",
-  //   title: "LogoJulio",
+  //   siteName: "ArchITechs - Tech Solutions",
+  //   title: "ArchITechs - Tech Solutions",
   //   description:
-  //     "LogoJulio is a logo design challenge through July month to design a 20 Logo mark to hone your skills.",
+  //     "Founded in 2014 in Canada, archITechs delivers high-impact IT services and SaaS solutions. We specialize in custom applications, automation, and government/enterprise technologies.",
   //   images: {
   //     url: "/assets/OG.jpg",
   //     width: 1200,
   //     height: 630,
-  //     alt: "LogoJulio is a logo design challenge through July month to design a 20 Logo mark to hone your skills.",
+  //     alt: "Founded in 2014 in Canada, archITechs delivers high-impact IT services and SaaS solutions. We specialize in custom applications, automation, and government/enterprise technologies.",
   //   },
-  //   locale: "en_EN",
   //   type: "website",
   // },
 
   // twitter: {
   //   card: "summary_large_image",
-  //   title: "LogoJulio",
+  //   title: "ArchITechs - Tech Solutions",
   //   description:
-  //     "LogoJulio is a logo design challenge through July month to design a 20 Logo mark to hone your skills.",
+  //     "Founded in 2014 in Canada, archITechs delivers high-impact IT services and SaaS solutions. We specialize in custom applications, automation, and government/enterprise technologies.",
 
   //   images: ["/assets/OG.jpg"],
   // },

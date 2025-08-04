@@ -58,7 +58,7 @@ export default function Home() {
 
   return (
     <>
-      <main className="flex flex-col items-start w-full h-dvh justify-between pb-10 relative">
+      <main className="flex flex-col items-center xl:items-start w-full h-dvh justify-between pb-10 relative">
         <NavBar
           hoveredIndex={hoveredIndex}
           setHoveredIndex={setHoveredIndex}
@@ -66,96 +66,85 @@ export default function Home() {
           setActiveIndex={setActiveIndex}
         />
 
-        <div className="max-w-[2000px] w-full mx-auto h-full grid grid-cols-1 xl:grid-cols-2 px-4 sm:px-8 gap-10 3xl:gap-20 py-20 overflow-y-auto">
+        <div className="max-w-[2000px] w-full mx-auto grid grid-cols-1 xl:grid-cols-2 px-4 sm:px-8 gap-10 items-start 3xl:gap-20 overflow-y-auto">
           {/* -------- Left side -------- */}
-          <div className="flex items-center xl:items-start flex-col justify-between h-full relative w-full flex-1 gap-20">
-            <span />
-            <div className="flex flex-col items-center xl:items-start justify-center gap-8 sm:gap-15 3xl:gap-20 w-full">
-              <div className="flex flex-col items-center xl:items-start justify-center gap-4">
-                <h1
-                  className={`text-2xl xxs:text-3xl sm:text-4xl md:text-5xl 2xl:text-6xl 3xl:text-7xl text-[#4D504E] text-center xl:text-start  ${
-                    locale === "ar"
-                      ? "font-LamaSans font-extrabold leading-[1.2] "
-                      : "leading-none font-HandelGothicDBold"
+          <div className="flex flex-col items-center xl:items-start justify-center gap-8 sm:gap-15 3xl:gap-20 w-full">
+            <div className="flex flex-col items-center xl:items-start justify-center gap-4">
+              <h1
+                className={`text-2xl xxs:text-3xl sm:text-4xl md:text-5xl 2xl:text-6xl 3xl:text-7xl text-[#4D504E] text-center xl:text-start  ${
+                  locale === "ar"
+                    ? "font-LamaSans font-extrabold leading-[1.2] "
+                    : "leading-none font-HandelGothicDBold"
+                }`}
+              >
+                {t("titlePart1")}
+                <br /> {t("titlePart2")}{" "}
+                <span
+                  className={`text-[#4A9DD6] italic ${
+                    locale === "ar" ? "not-italic" : ""
                   }`}
                 >
-                  {t("titlePart1")}
-                  <br /> {t("titlePart2")}{" "}
-                  <span
-                    className={`text-[#4A9DD6] italic ${
-                      locale === "ar" ? "not-italic" : ""
-                    }`}
-                  >
-                    {t("titlePart3")}
-                  </span>
-                </h1>
-                <p
-                  className={`text-xs text-center sm:text-start sm:text-sm 2xl:text-base   opacity-80 leading-none ${
-                    locale === "ar"
-                      ? "font-LamaSans font-normal"
-                      : "font-light font-Poppins"
-                  }`}
-                >
-                  {t("desc")}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 910:grid-cols-4 gap-2 sm:gap-4 w-full">
-                {sections.map((section, index) => {
-                  const isHovered = hoveredIndex !== null;
-                  const isHoveredCard = hoveredIndex === index;
-                  const isActiveCard = activeIndex === index;
-
-                  let opacityClass = "opacity-100";
-
-                  if (isLargeScreen) {
-                    if (isHovered) {
-                      opacityClass = isHoveredCard
-                        ? "opacity-100"
-                        : "opacity-50";
-                    } else if (activeIndex !== null) {
-                      opacityClass = isActiveCard
-                        ? "opacity-100"
-                        : "opacity-50";
-                    }
-                  }
-                  return (
-                    <button
-                      key={index}
-                      onMouseEnter={() => setHoveredIndex(index)}
-                      onMouseLeave={() => setHoveredIndex(null)}
-                      onClick={() => setActiveIndex(index)}
-                      className={`border p-4 sm:p-6 xl:p-0 xl:aspect-square h-auto bg-[#3F96CC]/20 border-[#3F96CC]/30 rounded-3xl sm:rounded-[35px] 3xl:rounded-[50px] flex flex-col gap-4 items-center justify-center cursor-pointer transition-opacity duration-300 w-full flex-1 ${opacityClass}`}
-                    >
-                      <Image
-                        src={section.icon}
-                        alt={`${section.title} Icon`}
-                        className="h-12 sm:h-15 2xl:h-18 3xl:h-25 w-auto pointer-events-none"
-                        width={500}
-                        height={500}
-                      />
-                      <p
-                        className={`text-xs sm:text-sm pointer-events-none ${
-                          locale === "ar" ? "font-LamaSans" : ""
-                        }`}
-                      >
-                        {section.title}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
-              <InfiniteMarquee partners={partners} />
+                  {t("titlePart3")}
+                </span>
+              </h1>
+              <p
+                className={`text-xs text-center sm:text-start sm:text-sm 2xl:text-base   opacity-80 leading-none ${
+                  locale === "ar"
+                    ? "font-LamaSans font-normal"
+                    : "font-light font-Poppins"
+                }`}
+              >
+                {t("desc")}
+              </p>
             </div>
 
-            <p className="text-xs md:text-sm font-light font-Poppins opacity-80">
-              {t("subTitle")}
-            </p>
+            <div className="grid grid-cols-2 910:grid-cols-4 gap-2 sm:gap-4 w-full">
+              {sections.map((section, index) => {
+                const isHovered = hoveredIndex !== null;
+                const isHoveredCard = hoveredIndex === index;
+                const isActiveCard = activeIndex === index;
+
+                let opacityClass = "opacity-100";
+
+                if (isLargeScreen) {
+                  if (isHovered) {
+                    opacityClass = isHoveredCard ? "opacity-100" : "opacity-50";
+                  } else if (activeIndex !== null) {
+                    opacityClass = isActiveCard ? "opacity-100" : "opacity-50";
+                  }
+                }
+                return (
+                  <button
+                    key={index}
+                    onMouseEnter={() => setHoveredIndex(index)}
+                    onMouseLeave={() => setHoveredIndex(null)}
+                    onClick={() => setActiveIndex(index)}
+                    className={`border p-4 sm:p-6 xl:p-0 xl:aspect-square h-auto bg-[#3F96CC]/20 border-[#3F96CC]/30 rounded-3xl sm:rounded-[35px] 3xl:rounded-[50px] flex flex-col gap-4 items-center justify-center cursor-pointer transition-opacity duration-300 w-full flex-1 ${opacityClass}`}
+                  >
+                    <Image
+                      src={section.icon}
+                      alt={`${section.title} Icon`}
+                      className="h-12 sm:h-15 2xl:h-18 3xl:h-25 w-auto pointer-events-none"
+                      width={500}
+                      height={500}
+                    />
+                    <p
+                      className={`text-xs sm:text-sm pointer-events-none ${
+                        locale === "ar" ? "font-LamaSans" : ""
+                      }`}
+                    >
+                      {section.title}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+            <InfiniteMarquee partners={partners} />
           </div>
 
           {/* -------- Right side content -------- */}
           {isLargeScreen && (
-            <div className="w-full h-full hidden xl:flex flex-col items-center justify-center flex-1 relative overflow-hidden">
+            <div className="w-full hidden xl:flex flex-col items-start justify-center flex-1 relative overflow-hidden">
               <AnimatePresence mode="wait">
                 {getCurrentIndex() === null && (
                   <motion.div
@@ -364,7 +353,7 @@ export default function Home() {
                       </button>
                     </div>
                     <div className="p-8 grid grid-cols-2 w-full gap-4">
-                      <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl">
+                      <div className=" bg-[#bed6e1]/20 p-4 flex flex-col items-start gap-4 rounded-3xl">
                         <h3
                           className={`font-bold text-[#4A9DD6] leading-none text-lg ${
                             locale === "ar"
@@ -405,7 +394,7 @@ export default function Home() {
                           </p>
                         </div>
                       </div>
-                      <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl">
+                      <div className=" bg-[#bed6e1]/20 p-4 flex flex-col items-start gap-4 rounded-3xl">
                         <h3
                           className={`font-bold text-[#4A9DD6] leading-none text-lg ${
                             locale === "ar"
@@ -446,7 +435,7 @@ export default function Home() {
                           </p>
                         </div>
                       </div>
-                      <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl">
+                      <div className=" bg-[#bed6e1]/20 p-4 flex flex-col items-start gap-4 rounded-3xl">
                         <h3
                           className={`font-bold text-[#4A9DD6] leading-none text-lg ${
                             locale === "ar"
@@ -480,7 +469,7 @@ export default function Home() {
                           </p>
                         </div>
                       </div>
-                      <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl">
+                      <div className=" bg-[#bed6e1]/20 p-4 flex flex-col items-start gap-4 rounded-3xl">
                         <h3
                           className={`font-bold text-[#4A9DD6] leading-none text-lg ${
                             locale === "ar"
@@ -514,7 +503,7 @@ export default function Home() {
                           </p>
                         </div>
                       </div>
-                      <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl col-span-2">
+                      <div className=" bg-[#bed6e1]/20 p-4 flex flex-col items-start gap-4 rounded-3xl col-span-2">
                         <h3
                           className={`font-bold text-[#4A9DD6] leading-none text-lg ${
                             locale === "ar"
@@ -542,7 +531,7 @@ export default function Home() {
                         </div>
                       </div>
 
-                      <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl col-span-2">
+                      <div className=" bg-[#bed6e1]/20 p-4 flex flex-col items-start gap-4 rounded-3xl col-span-2">
                         <h3
                           className={`font-bold text-[#4A9DD6] leading-none text-lg ${
                             locale === "ar"
@@ -592,8 +581,8 @@ export default function Home() {
                         />
                       </button>
                     </div>
-                    <div className="w-full flex flex-col items-start gap-4 p-8">
-                      <div className="bg-white/50 w-full p-4 rounded-3xl flex flex-col items-start gap-4">
+                    <div className="w-full flex flex-col items-start gap-6 p-8">
+                      <div className="w-full flex flex-col items-start gap-4">
                         <h3
                           className={`font-bold text-[#4A9DD6] leading-none text-lg ${
                             locale === "ar"
@@ -704,7 +693,7 @@ export default function Home() {
                           </p>
                         </div>
                       </div>
-                      <div className="bg-white/50 w-full p-4 rounded-3xl flex flex-col items-start gap-4">
+                      <div className="w-full flex flex-col items-start gap-4">
                         <h3
                           className={`font-bold text-[#4A9DD6] leading-none text-lg ${
                             locale === "ar"
@@ -820,7 +809,7 @@ export default function Home() {
                             </h3>
                             <Link
                               href="https://maps.app.goo.gl/uHpbJhdmmWbGvzUbA"
-                              className="h-80 rounded-3xl overflow-hidden flex items-center justify-center"
+                              className="w-full aspect-square rounded-3xl overflow-hidden flex items-center justify-center"
                             >
                               <Image
                                 src={assets.MapCanada}
@@ -841,7 +830,7 @@ export default function Home() {
                             </h3>
                             <Link
                               href="https://maps.app.goo.gl/8PPdH3wMHA8fbsjq7"
-                              className="h-80 rounded-3xl overflow-hidden flex items-center justify-center"
+                              className="w-full aspect-square rounded-3xl overflow-hidden flex items-center justify-center"
                             >
                               <Image
                                 src={assets.MapEgypt}
@@ -860,7 +849,7 @@ export default function Home() {
                             >
                               {t("contactSection.uaeOffice")}
                             </h3>
-                            <div className="h-80 rounded-3xl overflow-hidden flex items-center justify-center relative">
+                            <div className="w-full aspect-square rounded-3xl overflow-hidden flex items-center justify-center relative">
                               <div className="absolute top-0 left-0 w-full h-full z-10 bg-white/20 backdrop-blur-xs flex items-center justify-center">
                                 <p
                                   className={`text-[#4D504E] font-bold ${
@@ -887,6 +876,13 @@ export default function Home() {
             </div>
           )}
         </div>
+        <p
+          className={`px-4 sm:px-8 text-xs md:text-sm font-light opacity-80 ${
+            locale === "ar" ? "font-LamaSans" : "font-Poppins"
+          }`}
+        >
+          {t("subTitle")}
+        </p>
       </main>
 
       {/* Popups */}
@@ -1079,7 +1075,7 @@ export default function Home() {
                   </button>
                 </div>
                 <div className="p-4 sm:p-8 grid grid-cols-1 910:grid-cols-2 w-full gap-4">
-                  <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl">
+                  <div className=" bg-[#bed6e1]/20   p-4 flex flex-col items-start gap-4 rounded-3xl">
                     <h3
                       className={`font-bold md:text-lg text-[#4A9DD6] leading-none  ${
                         locale === "ar"
@@ -1120,7 +1116,7 @@ export default function Home() {
                       </p>
                     </div>
                   </div>
-                  <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl">
+                  <div className=" bg-[#bed6e1]/20   p-4 flex flex-col items-start gap-4 rounded-3xl">
                     <h3
                       className={`font-bold md:text-lg text-[#4A9DD6] leading-none  ${
                         locale === "ar"
@@ -1161,7 +1157,7 @@ export default function Home() {
                       </p>
                     </div>
                   </div>
-                  <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl">
+                  <div className=" bg-[#bed6e1]/20   p-4 flex flex-col items-start gap-4 rounded-3xl">
                     <h3
                       className={`font-bold md:text-lg text-[#4A9DD6] leading-none  ${
                         locale === "ar"
@@ -1195,7 +1191,7 @@ export default function Home() {
                       </p>
                     </div>
                   </div>
-                  <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl">
+                  <div className=" bg-[#bed6e1]/20   p-4 flex flex-col items-start gap-4 rounded-3xl">
                     <h3
                       className={`font-bold md:text-lg text-[#4A9DD6] leading-none  ${
                         locale === "ar"
@@ -1229,7 +1225,7 @@ export default function Home() {
                       </p>
                     </div>
                   </div>
-                  <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl 910:col-span-2">
+                  <div className=" bg-[#bed6e1]/20   p-4 flex flex-col items-start gap-4 rounded-3xl 910:col-span-2">
                     <h3
                       className={`font-bold md:text-lg text-[#4A9DD6] leading-none  ${
                         locale === "ar"
@@ -1257,7 +1253,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className=" bg-white/50 p-4 flex flex-col items-start gap-4 rounded-3xl 910:col-span-2">
+                  <div className=" bg-[#bed6e1]/20   p-4 flex flex-col items-start gap-4 rounded-3xl 910:col-span-2">
                     <h3
                       className={`font-bold md:text-lg text-[#4A9DD6] leading-none  ${
                         locale === "ar"
@@ -1313,8 +1309,8 @@ export default function Home() {
                     />
                   </button>
                 </div>
-                <div className="w-full flex flex-col items-start gap-4 p-4 sm:p-8">
-                  <div className="bg-white/50 w-full p-4 rounded-lg md:rounded-3xl flex flex-col items-start gap-4">
+                <div className="w-full flex flex-col items-start gap-6 p-4 sm:p-8">
+                  <div className="w-full flex flex-col items-start gap-4">
                     <h3
                       className={`font-bold md:text-lg text-[#4A9DD6] leading-none  ${
                         locale === "ar"
@@ -1425,7 +1421,7 @@ export default function Home() {
                       </p>
                     </div>
                   </div>
-                  <div className="bg-white/50 w-full p-4 rounded-lg md:rounded-3xl flex flex-col items-start gap-4">
+                  <div className="w-full flex flex-col items-start gap-4">
                     <h3
                       className={`font-bold md:text-lg text-[#4A9DD6] leading-none  ${
                         locale === "ar"
@@ -1548,7 +1544,7 @@ export default function Home() {
                         </h3>
                         <Link
                           href="https://maps.app.goo.gl/uHpbJhdmmWbGvzUbA"
-                          className="h-60 sm:h-80 rounded-lg md:rounded-3xl overflow-hidden flex items-center justify-center"
+                          className="w-full aspect-square rounded-lg md:rounded-3xl overflow-hidden flex items-center justify-center"
                         >
                           <Image
                             src={assets.MapCanada}
@@ -1569,7 +1565,7 @@ export default function Home() {
                         </h3>
                         <Link
                           href="https://maps.app.goo.gl/8PPdH3wMHA8fbsjq7"
-                          className="h-60 sm:h-80 rounded-lg md:rounded-3xl overflow-hidden flex items-center justify-center"
+                          className="w-full aspect-square rounded-lg md:rounded-3xl overflow-hidden flex items-center justify-center"
                         >
                           <Image
                             src={assets.MapEgypt}
@@ -1588,7 +1584,7 @@ export default function Home() {
                         >
                           {t("contactSection.uaeOffice")}
                         </h3>
-                        <div className="h-60 sm:h-80 rounded-lg md:rounded-3xl overflow-hidden flex items-center justify-center relative">
+                        <div className="w-full aspect-square rounded-lg md:rounded-3xl overflow-hidden flex items-center justify-center relative">
                           <div className="absolute top-0 left-0 w-full h-full z-10 bg-white/20 backdrop-blur-xs flex items-center justify-center">
                             <p
                               className={`text-[#4D504E] font-bold ${

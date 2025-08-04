@@ -48,7 +48,7 @@ const NavBar = ({
                     ? "opacity-100"
                     : "opacity-50"
                   : "opacity-100"
-              } `}
+              } ${locale === "ar" ? "font-LamaSans" : ""}`}
             >
               <BtnHoverAnimation text={title} />
             </button>
