@@ -795,7 +795,7 @@ export default function Home() {
                         <div className="flex gap-4 w-full ">
                           <div className="flex flex-col gap-2 w-full flex-1">
                             <h3
-                              className={`font-bold text-[#4A9DD6] leading-none ${
+                              className={`font-bold text-[#4A9DD6] leading-none mb-2 ${
                                 locale === "ar"
                                   ? "font-LamaSans"
                                   : "font-HandelGothicTL"
@@ -803,17 +803,7 @@ export default function Home() {
                             >
                               {t("contactSection.canadaOffice")}
                             </h3>
-                            <p
-                              className={`text-sm text-[#4A9DD6] leading-none mb-2 ${
-                                locale === "ar"
-                                  ? "font-LamaSans"
-                                  : "font-HandelGothicTL"
-                              }`}
-                            >
-                              {t("contactSection.canadaAddressPart1")}
-                              <br />
-                              {t("contactSection.canadaAddressPart2")}
-                            </p>
+
                             <Link
                               href="https://maps.app.goo.gl/uHpbJhdmmWbGvzUbA"
                               className="w-full aspect-square rounded-3xl overflow-hidden flex items-center justify-center"
@@ -824,19 +814,8 @@ export default function Home() {
                                 className="h-full w-full object-cover"
                               />
                             </Link>
-                          </div>
-                          <div className="flex flex-col gap-2 w-full flex-1">
-                            <h3
-                              className={`font-bold text-[#4A9DD6] leading-none ${
-                                locale === "ar"
-                                  ? "font-LamaSans"
-                                  : "font-HandelGothicTL"
-                              }`}
-                            >
-                              {t("contactSection.egyptOffice")}
-                            </h3>
                             <p
-                              className={`text-sm text-[#4A9DD6] leading-none mb-2 ${
+                              className={`text-sm text-[#4A9DD6] leading-none mt-2 ${
                                 locale === "ar"
                                   ? "font-LamaSans"
                                   : "font-HandelGothicTL"
@@ -846,7 +825,17 @@ export default function Home() {
                               <br />
                               {t("contactSection.canadaAddressPart2")}
                             </p>
-
+                          </div>
+                          <div className="flex flex-col gap-2 w-full flex-1">
+                            <h3
+                              className={`font-bold text-[#4A9DD6] leading-none mb-2 ${
+                                locale === "ar"
+                                  ? "font-LamaSans"
+                                  : "font-HandelGothicTL"
+                              }`}
+                            >
+                              {t("contactSection.egyptOffice")}
+                            </h3>
                             <Link
                               href="https://maps.app.goo.gl/8PPdH3wMHA8fbsjq7"
                               className="w-full aspect-square rounded-3xl overflow-hidden flex items-center justify-center"
@@ -857,6 +846,17 @@ export default function Home() {
                                 className="h-full w-full object-cover"
                               />
                             </Link>
+                            <p
+                              className={`text-sm text-[#4A9DD6] leading-none mt-2 ${
+                                locale === "ar"
+                                  ? "font-LamaSans"
+                                  : "font-HandelGothicTL"
+                              }`}
+                            >
+                              {t("contactSection.egyptAddressPart1")}
+                              <br />
+                              {t("contactSection.egyptAddressPart2")}
+                            </p>
                           </div>
                           <div className="flex flex-col gap-4 w-full flex-1">
                             <h3
