@@ -109,7 +109,11 @@
       "canadaOffice": "المكتب الرئيسي - كندا:",
       "egyptOffice": "فرع جمهورية مصر العربية:",
       "uaeOffice": "فرع دولة الإمارات المتحدة:",
-      "comingSoon": "قريبًا"
+      "comingSoon": "قريبًا",
+      "canadaAddressPart1": "١٦٨٨ شارع ١٥٢",
+      "canadaAddressPart2": "سري، كولومبيا البريطانية كندا",
+      "egyptAddressPart1": "مبنى ٦، EDNC",
+      "egyptAddressPart2": "القاهرة الجديدة، القاهرة مصر"
     }
   }
 }

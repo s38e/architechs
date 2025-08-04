@@ -107,7 +107,11 @@
       "canadaOffice": "Canada Office:",
       "egyptOffice": "Egypt Office:",
       "uaeOffice": "UAE Office:",
-      "comingSoon": "COMING SOON"
+      "comingSoon": "COMING SOON",
+      "canadaAddressPart1": "1688 152nd Street",
+      "canadaAddressPart2": "Surrey, British Colombia Canada",
+      "egyptAddressPart1": "Building 6, EDNC",
+      "egyptAddressPart2": "New Cairo, Cairo Egypt"
     }
   }
 }
