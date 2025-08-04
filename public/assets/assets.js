@@ -12,6 +12,12 @@ import HeroImg_3 from "./heroImg-3.jpg";
 import MapEgypt from "./map-egypt.png";
 import MapCanada from "./map-canada.png";
 import MapComingSoon from "./map-coming-soon.png";
+import Partner01 from "./partners/01.png";
+import Partner02 from "./partners/02.png";
+import Partner03 from "./partners/03.png";
+import Partner04 from "./partners/04.png";
+import Partner05 from "./partners/05.png";
+import Partner06 from "./partners/06.png";
 
 const assets = {
   Logo,
@@ -28,6 +34,12 @@ const assets = {
   MapEgypt,
   MapCanada,
   MapComingSoon,
+  Partner01,
+  Partner02,
+  Partner03,
+  Partner04,
+  Partner05,
+  Partner06,
 };
 
 export default assets;

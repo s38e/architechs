@@ -149,7 +149,7 @@ const InfiniteMarquee = ({ partners }) => {
               alt="Partner Logo"
               width={1000}
               height={1000}
-              className="w-10 h-10 3xl:w-16 3xl:h-16 object-cover pointer-events-none"
+              className="w-1d0 h-10 3xl:w-d16 3xl:h-16 w-auto pointer-events-none"
             />
           </div>
         ))}

@@ -11,29 +11,29 @@ export const metadata: Metadata = {
   description:
     "Founded in 2014 in Canada, archITechs delivers high-impact IT services and SaaS solutions. We specialize in custom applications, automation, and government/enterprise technologies.",
 
-  // openGraph: {
-  //   url: "https://www.logojulio.com",
-  //   siteName: "ArchITechs - Tech Solutions",
-  //   title: "ArchITechs - Tech Solutions",
-  //   description:
-  //     "Founded in 2014 in Canada, archITechs delivers high-impact IT services and SaaS solutions. We specialize in custom applications, automation, and government/enterprise technologies.",
-  //   images: {
-  //     url: "/assets/OG.jpg",
-  //     width: 1200,
-  //     height: 630,
-  //     alt: "Founded in 2014 in Canada, archITechs delivers high-impact IT services and SaaS solutions. We specialize in custom applications, automation, and government/enterprise technologies.",
-  //   },
-  //   type: "website",
-  // },
+  openGraph: {
+    url: "https://www.logojulio.com",
+    siteName: "ArchITechs - Tech Solutions",
+    title: "ArchITechs - Tech Solutions",
+    description:
+      "Founded in 2014 in Canada, archITechs delivers high-impact IT services and SaaS solutions. We specialize in custom applications, automation, and government/enterprise technologies.",
+    images: {
+      url: "/assets/OG.png",
+      width: 1200,
+      height: 630,
+      alt: "Founded in 2014 in Canada, archITechs delivers high-impact IT services and SaaS solutions. We specialize in custom applications, automation, and government/enterprise technologies.",
+    },
+    type: "website",
+  },
 
-  // twitter: {
-  //   card: "summary_large_image",
-  //   title: "ArchITechs - Tech Solutions",
-  //   description:
-  //     "Founded in 2014 in Canada, archITechs delivers high-impact IT services and SaaS solutions. We specialize in custom applications, automation, and government/enterprise technologies.",
+  twitter: {
+    card: "summary_large_image",
+    title: "ArchITechs - Tech Solutions",
+    description:
+      "Founded in 2014 in Canada, archITechs delivers high-impact IT services and SaaS solutions. We specialize in custom applications, automation, and government/enterprise technologies.",
 
-  //   images: ["/assets/OG.jpg"],
-  // },
+    images: ["/assets/OG.png"],
+  },
 };
 
 export default async function LocaleLayout({

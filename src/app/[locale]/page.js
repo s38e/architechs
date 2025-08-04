@@ -25,22 +25,18 @@ export default function Home() {
   ];
 
   const partners = [
-    { logo: assets.Instagram },
-    { logo: assets.Facebook },
-    { logo: assets.Instagram },
-    { logo: assets.Facebook },
-    { logo: assets.Instagram },
-    { logo: assets.Facebook },
-    { logo: assets.Instagram },
-    { logo: assets.Facebook },
-    { logo: assets.Instagram },
-    { logo: assets.Facebook },
-    { logo: assets.Instagram },
-    { logo: assets.Facebook },
-    { logo: assets.Instagram },
-    { logo: assets.Facebook },
-    { logo: assets.Instagram },
-    { logo: assets.Facebook },
+    { logo: assets.Partner01 },
+    { logo: assets.Partner02 },
+    { logo: assets.Partner03 },
+    { logo: assets.Partner04 },
+    { logo: assets.Partner05 },
+    { logo: assets.Partner06 },
+    { logo: assets.Partner01 },
+    { logo: assets.Partner02 },
+    { logo: assets.Partner03 },
+    { logo: assets.Partner04 },
+    { logo: assets.Partner05 },
+    { logo: assets.Partner06 },
   ];
 
   useEffect(() => {
