@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "Founded in 2014 in Canada, archITechs delivers high-impact IT services and SaaS solutions. We specialize in custom applications, automation, and government/enterprise technologies.",
 
   openGraph: {
-    url: "https://www.logojulio.com",
+    url: "http://architechs.ca",
     siteName: "ArchITechs - Tech Solutions",
     title: "ArchITechs - Tech Solutions",
     description:
